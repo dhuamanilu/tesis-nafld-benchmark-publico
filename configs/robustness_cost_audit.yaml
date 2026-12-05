@@ -1,0 +1,46 @@
+experiment:
+  seed: 20260630
+  output_root: experiments/results
+  bootstrap_replicates: 2000
+calibration_experiments:
+  - id: EXP-20260619-001
+    label: LBP+SVM
+    group: classical
+  - id: EXP-20260619-013
+    label: ResNet18-ImageNet-1
+    group: resnet18_imagenet
+  - id: EXP-20260620-010
+    label: ResNet18-ImageNet-2
+    group: resnet18_imagenet
+  - id: EXP-20260620-012
+    label: ResNet18-ImageNet-3
+    group: resnet18_imagenet
+  - id: EXP-20260619-014
+    label: EfficientNet-B0
+    group: efficientnet_b0
+  - id: EXP-20260619-015
+    label: MobileNet-V3-Small
+    group: mobilenet_v3_small
+  - id: EXP-20260619-018
+    label: ResNet18-LUS-TCIA
+    group: hepatic_pilot
+  - id: EXP-20260619-020
+    label: Byra2018-IRNv2-SVM
+    group: byra2018_reproduction
+  - id: EXP-20260620-008
+    label: ResNet18-Segmentation-1
+    group: resnet18_segmentation
+  - id: EXP-20260620-011
+    label: ResNet18-Segmentation-2
+    group: resnet18_segmentation
+  - id: EXP-20260620-013
+    label: ResNet18-Segmentation-3
+    group: resnet18_segmentation
+cost:
+  architectures: [resnet18, efficientnet_b0, mobilenet_v3_small]
+  batch_sizes: [1, 32]
+  warmup: 8
+  repeats: 30
+  feature_images: 20
+decision_curve:
+  thresholds: [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9]

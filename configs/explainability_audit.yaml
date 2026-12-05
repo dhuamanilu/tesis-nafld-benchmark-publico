@@ -1,0 +1,19 @@
+experiment:
+  seed: 20260630
+  output_root: experiments/results
+data:
+  cache_path: experiments/cache/byra_sector_v1/preprocessed.npz
+  manifest_path: experiments/cache/byra_sector_v1/manifest.csv
+models:
+  - frozen_id: FROZEN-20260619-001
+    role: primary_exploratory
+    source_experiment: EXP-20260619-018
+  - frozen_id: FROZEN-20260620-002
+    role: secondary_comparator
+    source_experiment: EXP-20260620-008
+analysis:
+  gradcam_layer: layer4
+  occlusion_grid: 7
+  representative_images_per_patient: 1
+  bootstrap_replicates: 2000
+  artifact_band_fraction: 0.12

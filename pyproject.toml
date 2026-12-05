@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nafld-benchmark"
+version = "1.0.0"
+description = "Reproducible patient-level benchmark for hepatic steatosis assessment in B-mode ultrasound"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [
+  {name = "Diego Alonso Huamaní Luque"},
+  {name = "Eberth Wilfredo Azurín Zúñiga"},
+]
+requires-python = ">=3.9"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements-benchmark.txt"]}

@@ -1,0 +1,67 @@
+protocol_version: plan_closure_v1
+experiment:
+  seed: 20260619
+  dataset: byra_2018
+  task: steatosis_binary
+  output_root: experiments/results
+
+data:
+  preprocessing_version: byra_sector_v1
+  image_size: 224
+  patient_weighting: uniform
+  drop_exact_duplicates: false
+  manifest_sha256_lf: 84d060a870222705d52964e6b7853e7fb48e009ba320667e05ca20d87e85be3b
+  cache_fingerprints:
+    images: 6b869d585b298cc08e7e040c7ade226a309822082e1b629e488407d01e05d6ac
+    masks: c7677a610f4582671e7fba76825f652c2347ad41a7af45fd78be0a196c0160df
+    features:
+      lbp: 6f5739c0e86760f593387a16260f5489a99aaf25d4faa04a1068ffe0dc61ae08
+      hog: 7fdb70222e3ade05757c29a2f17aef73095f59d191e0aa7e3e1d667c25fc0f7d
+      radiomics: fd774086e44289840def2f48b396dd33d446d82fdcecb7d693dc84f327dc2340
+      combined: 6b13adbcb3b506c42234d802536ec19674dff170cd3adbbabfd418b5aae8e3dc
+
+split:
+  outer_folds: 5
+  inner_folds: 3
+  strategy: stratified_group
+  expected_hash: db826a4409aaef15cc72f83f489edae20fbc5e1f471d70b2f65797b1f2190846
+
+features:
+  families: [lbp, hog, radiomics, combined]
+  variance_threshold: 0.0
+  imputation: training_median_if_missing
+  scaling: svm_only
+
+classical_models:
+  families: [svm_rbf, random_forest, xgboost]
+
+deep_models:
+  families: [resnet18, efficientnet_b0, mobilenet_v3_small]
+  batch_size: 32
+  max_epochs_head: 3
+  max_epochs_finetune: 7
+  early_stopping_patience: 3
+  candidates:
+    - {head_lr: 0.001, finetune_lr: 0.0001, weight_decay: 0.0001}
+    - {head_lr: 0.001, finetune_lr: 0.0001, weight_decay: 0.001}
+    - {head_lr: 0.0003, finetune_lr: 0.00003, weight_decay: 0.0001}
+    - {head_lr: 0.0003, finetune_lr: 0.00003, weight_decay: 0.001}
+
+calibration:
+  primary: sigmoid
+  aggregation: calibrate_image_then_mean
+  historical_sensitivity: mean_score_then_calibrate
+  isotonic_sensitivity: true
+
+uncertainty:
+  bootstrap_replicates: 2000
+  confidence_level: 0.95
+
+learning_curve:
+  fractions: [0.2, 0.4, 0.6, 0.8, 1.0]
+  repeats: 5
+
+cost:
+  warmup: 8
+  repeats: 30
+  batch_sizes: [1, 32]

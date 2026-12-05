@@ -1,0 +1,17 @@
+{
+  "additional_aggregates": {
+    "attribution_efficientnet_b0.json": {
+      "experiment_id": "EXP-20261123-001",
+      "sha256": "9a3195ea1d50c4a65cc73072199555abaa1eed9184f47eae6b31607338251085"
+    },
+    "attribution_mobilenet_v3_small.json": {
+      "experiment_id": "EXP-20261123-002",
+      "sha256": "9c4eccfbd115159b53a601f3ad63afe537c7408cacbcdb3360c5cbb19485baf2"
+    },
+    "feature_extraction_cost.csv": {
+      "experiment_id": "EXP-20261123-003",
+      "sha256": "d752286aa8eb26be1b558c7c38325dd36209453a60a03ad65fc2392bc7a8820a"
+    }
+  },
+  "source_snapshot": "b390a2750ff4e11a5ad2ea1c868ad9809a16bbe8"
+}

@@ -1,0 +1,18 @@
+venv/
+.venv/
+datasets/raw/
+datasets/staging/
+datasets/logs/
+tmp/
+__pycache__/
+*.pyc
+*.egg-info/
+experiments/cache/
+experiments/work/
+experiments/results/**/checkpoints/
+.pytest_cache/
+
+# Outputs recreated locally by the CPU control
+experiments/results/
+experiments/EXPERIMENT_LOG.md
+experiments/registry.csv

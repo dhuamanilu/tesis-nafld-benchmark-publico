@@ -1,0 +1,42 @@
+# Auxiliary pretraining under plan_closure_v1 (plan 2.4.6 and 2.5.4).
+# Each encoder replaces the ImageNet initialization of ResNet-18. Training,
+# splits, calibration and threshold follow configs/byra_plan_closure.yaml.
+# Checkpoints live in experiments/cache and are referenced by SHA-256.
+protocol_version: plan_closure_v1
+architecture: resnet18
+encoders:
+  lus_pilot_views:
+    label: LUS-7Seg piloto, clasificacion de planos
+    checkpoint: experiments/cache/hepatic_pretraining/resnet18_lus_views_encoder.pt
+    sha256: 88c29e73a108a214a2da200a15bdf53be0c34514ecf0e5fc060d8b6ddb82d4a3
+    source_experiment: EXP-20260619-017
+  lus_pilot_views_tcia_adabn:
+    label: LUS-7Seg piloto, clasificacion de planos y AdaBN con TCIA
+    checkpoint: experiments/cache/hepatic_pretraining/resnet18_lus_tcia_adabn_encoder.pt
+    sha256: 755077491e4a3bab83fd44c597d1030b18f3a2b7e7a5eb35b92066bc2754bc4a
+    source_experiment: EXP-20260619-017
+  lus_full_views:
+    label: LUS-7Seg completo, clasificacion de planos
+    checkpoint: experiments/cache/hepatic_pretraining/resnet18_lus_full_views_encoder.pt
+    sha256: 468c5f058138405c92a499c35afc27fd2f28d392308784919b2a8e523f2373e1
+    source_experiment: EXP-20260620-001
+  lus_full_views_tcia_adabn:
+    label: LUS-7Seg completo, clasificacion de planos y AdaBN con TCIA
+    checkpoint: experiments/cache/hepatic_pretraining/resnet18_lus_full_tcia_adabn_encoder.pt
+    sha256: 069f222d8c9a13b9b78e769bb2e24620212b36b00be83a2646439f4f66686d89
+    source_experiment: EXP-20260620-001
+  lus_ssl:
+    label: LUS-7Seg, autosupervisado contrastivo (MoCo)
+    checkpoint: experiments/cache/hepatic_pretraining/resnet18_lus_ssl_encoder.pt
+    sha256: 0ad3c4fcfaadde7af6a5f20b6e6b1ecd43a992aa238cafccd685e6a1c6b09682
+    source_experiment: EXP-20260620-004
+  lus_segmentation:
+    label: LUS-7Seg, segmentacion del higado
+    checkpoint: experiments/cache/hepatic_pretraining/resnet18_lus_segmentation_encoder.pt
+    sha256: 964b9145edc46bf404269acf71b164bb9dcdb6004f5702db0a676f88027e6b11
+    source_experiment: EXP-20260620-005
+  lus_multitask:
+    label: LUS-7Seg, autosupervisado y segmentacion
+    checkpoint: experiments/cache/hepatic_pretraining/resnet18_lus_multitask_encoder.pt
+    sha256: da166fdc06031bc2324771d09a2c72de80ee448cd8e3671a2492c13997b15b3b
+    source_experiment: EXP-20260620-006

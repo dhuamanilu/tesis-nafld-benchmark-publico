@@ -1,0 +1,48 @@
+{
+  "attention_sector": {
+    "ci_high": 0.6214093165601211,
+    "ci_low": 0.5275432084272054,
+    "mean": 0.5748196588465806,
+    "patients_evaluable": 55
+  },
+  "images": 550,
+  "occlusion_agreement": {
+    "ci_high": 0.18429535139616318,
+    "ci_low": 0.0475905318580572,
+    "mean": 0.11604766824417179,
+    "patients_evaluable": 55
+  },
+  "patients": 55,
+  "perturbations": {
+    "central_occlusion": {
+      "ci_high": 0.08707216662270101,
+      "ci_low": 0.06322260243648833,
+      "mean": 0.07400867823850024,
+      "patients_evaluable": 55
+    },
+    "corner_marker": {
+      "ci_high": 0.03986200694989582,
+      "ci_low": 0.028663767407521266,
+      "mean": 0.0341014759784395,
+      "patients_evaluable": 55
+    },
+    "outside_white": {
+      "ci_high": 0.11808783078396862,
+      "ci_low": 0.09143333948979324,
+      "mean": 0.10488231077112935,
+      "patients_evaluable": 55
+    },
+    "right_band_white": {
+      "ci_high": 0.07948690737851641,
+      "ci_low": 0.05916237817907875,
+      "mean": 0.06882782178846272,
+      "patients_evaluable": 55
+    },
+    "top_band_white": {
+      "ci_high": 0.09117602917662058,
+      "ci_low": 0.06759042557244274,
+      "mean": 0.07912639303302223,
+      "patients_evaluable": 55
+    }
+  }
+}

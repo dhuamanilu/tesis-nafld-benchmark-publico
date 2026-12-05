@@ -1,0 +1,46 @@
+experiment:
+  seed: 20260619
+  dataset: byra_2018
+  task: steatosis_binary
+  output_root: experiments/results
+
+data:
+  mat_path: datasets/raw/byra_2018/dataset_liver_bmodes_steatosis_assessment_IJCARS.mat
+  image_size: 224
+  positive_fat_threshold: 5
+  preprocessing_version: byra_sector_v1
+  drop_exact_duplicates: false
+  patient_weighting: uniform
+
+split:
+  outer_folds: 5
+  inner_folds: 3
+  strategy: stratified_group
+  aggregate: patient_mean_probability
+
+features:
+  families: [lbp, hog, radiomics, combined]
+  radiomics_config: configs/radiomics_byra.yaml
+
+classical_models:
+  families: [svm_rbf, random_forest, xgboost]
+
+deep_models:
+  families: [resnet18, efficientnet_b0, mobilenet_v3_small]
+  initialization: imagenet
+  batch_size: 32
+  max_epochs_head: 3
+  max_epochs_finetune: 7
+  early_stopping_patience: 3
+
+calibration:
+  primary: sigmoid
+  sensitivity: isotonic
+
+uncertainty:
+  bootstrap_replicates: 2000
+  confidence_level: 0.95
+
+learning_curve:
+  fractions: [0.2, 0.4, 0.6, 0.8, 1.0]
+  repeats: 5

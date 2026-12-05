@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite this repository and the original public datasets."
+title: "Evaluacion comparativa reproducible para clasificacion de esteatosis hepatica en ecografia B-mode"
+type: software
+version: 1.0.0
+authors:
+  - family-names: "Huamaní Luque"
+    given-names: "Diego Alonso"
+  - family-names: "Azurín Zúñiga"
+    given-names: "Eberth Wilfredo"
+license: MIT
+keywords:
+  - hepatic steatosis
+  - MASLD
+  - NAFLD
+  - ultrasound
+  - machine learning
+  - transfer learning
+  - reproducibility

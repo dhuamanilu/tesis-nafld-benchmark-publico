@@ -1,0 +1,16 @@
+imageType:
+  Original: {}
+featureClass:
+  firstorder: []
+  glcm: []
+  gldm: []
+  glrlm: []
+  glszm: []
+  ngtdm: []
+setting:
+  binWidth: 8
+  force2D: true
+  force2Ddimension: 0
+  normalize: true
+  normalizeScale: 100
+  minimumROIDimensions: 2
